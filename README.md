@@ -152,6 +152,9 @@ MODA = 1 - (FP+FN)/GT; MODP = mean of (1 - distance/2 mm) over matches; precisio
 Free to use, share and adapt, including commercially, **provided you credit the source**.
 - Data, trained weights and documentation: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
 - Code: MIT (see `LICENSE`)
+- A few figures in `docs/fig` and `ivc/fig` show real films for comparison. They come from DenPAR (doi:10.5281/zenodo.16645076) and the Dental RVG X-ray set (doi:10.17632/7pz9rrrr9n.1), both CC BY 4.0; credit those sources if you reuse them. The dataset itself contains no real films.
+
+This repository holds the code, documents and result tables. Images, dense labels, weights and predictions are in the Zenodo record.
 
 ## Please cite
 Cite both the article and the dataset; see `CITATION.cff`. Dataset DOI: https://doi.org/10.5281/zenodo.25825347 (active once the record is published).
