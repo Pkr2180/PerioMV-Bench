@@ -6,7 +6,7 @@ plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "
 O = "ivc/fig"; want = [int(a) for a in sys.argv[1:]] or list(range(1, 11)); DN = dict(source="Standard", low_dose="Low dose", plate="Phosphor plate", vendor_lut="Vendor processing", angulation="Angle error", metal="Metal", compound="Compound", severe="Severe disease")
 BL, OR, GR, AQ, PU, YE = "#2a78d6", "#eb6834", "#6b6b6b", "#1baf7a", "#7a4fc0", "#b58900"
 def save(f, n): f.savefig(f"{O}/Figure_{n}.png", dpi=300, bbox_inches="tight", facecolor="white"); f.savefig(f"{O}/Figure_{n}.pdf", dpi=300, bbox_inches="tight", facecolor="white"); plt.close(f); print("figure", n, flush=True)
-A = pd.read_csv("ivc/results/all_models.csv") if os.path.exists("ivc/results/all_models.csv") else None; P = pd.read_csv("results/paired_comparisons.csv"); L = pd.read_csv("results/leaderboard.csv")
+A = pd.concat([pd.read_csv("ivc/results/all_models.csv"), pd.read_csv("ivc/results/by_condition.csv")]); P = pd.read_csv("results/paired_comparisons.csv"); L = pd.read_csv("results/leaderboard.csv")
 def g(r, d, k):
     """published table first; added models, AUROC and nothing else from the added table"""
     q = L[(L.method == r) & (L.domain == d) & (L.metric == k)]; q = q if len(q) else A[(A.method == r) & (A.domain == d) & (A.metric == k)]; return q.iloc[0]
@@ -61,6 +61,8 @@ if 5 in want:
             for dx, dy, ha in ((8, -4, "left"), (-8, -4, "right"), (0, 9, "center"), (0, -17, "center"), (8, 9, "left"), (-8, 9, "right"), (8, -17, "left"), (-8, -17, "right"), (14, 20, "left"), (-14, -28, "right"), (14, -28, "left"), (-14, 20, "right")):
                 X0_ = px + dx - (0 if ha == "left" else w if ha == "right" else w / 2); R = (X0_, py + dy - 3, X0_ + w, py + dy + 11); bad = sum(max(0, min(R[2], u[2]) - max(R[0], u[0])) * max(0, min(R[3], u[3]) - max(R[1], u[1])) for u in used + [(bx - 6, by - 6, bx + 6, by + 6) for j, (bx, by) in enumerate(boxes) if j != i]) + .02 * (abs(dx) + abs(dy)); bad += 1e4 * (R[2] > a.bbox.x1 + 60 or R[0] < a.bbox.x0)
                 if best is None or bad < best[0]: best = (bad, dx, dy, ha, R)
+            fix = {("− distribution", "miss3"): (0, -17, "center"), ("− stem", "miss3"): (-4, 9, "center"), ("CrestRay-Net", "miss3"): (6, -16, "left"), ("− view weights", "miss3"): (10, -4, "left"), ("− distribution", "AUROC"): (-6, 9, "center"), ("− stem", "AUROC"): (-2, -17, "center"), ("CrestRay-Net", "AUROC"): (9, 3, "left"), ("− view weights", "AUROC"): (10, -2, "left"), ("− augmentation", "AUROC"): (10, -8, "left")}.get((n, "AUROC" if "AUROC" in yl else "miss3"))   # crowded cluster, set by hand
+            if fix: best = (0, *fix, best[4])
             used.append(best[4]); a.annotate(n, (x, y), xytext=best[1:3], textcoords="offset points", fontsize=10, ha=best[3])
         a.set_xlabel("Whole-map error, mean of six shifts (mm)"); a.set_ylabel(yl); a.grid(alpha=.25)
     ax[0].set_title("(a)", loc="left", weight="bold"); ax[1].set_title("(b)", loc="left", weight="bold"); f.tight_layout(); save(f, 5)
@@ -72,12 +74,12 @@ if 6 in want:
         a.set_xlim(*((.4, 1) if k == "AUROC" else (0, None)))
     ax[0].invert_yaxis(); h, l = ax[0].get_legend_handles_labels(); f.legend(h, l, ncol=5, loc="lower center", frameon=False, bbox_to_anchor=(.5, -.045), fontsize=11); f.tight_layout(); save(f, 6)
 if 7 in want:
-    Q = pd.read_csv("ivc/results/roc.csv"); f, ax = plt.subplots(1, 3, figsize=(12.5, 4.5), sharey=True)
+    Q = pd.read_csv("ivc/results/roc_five.csv"); f, ax = plt.subplots(1, 3, figsize=(12.5, 4.5), sharey=True)
     for a, (d, t) in zip(ax, (("source", "(a) Standard"), ("shift_mean", "(b) Mean of six shifts"), ("severe", "(c) Severe disease"))):
         a.plot([0, 100], [0, 100], color="#bbbbbb", lw=1, ls=":")
-        for r, n, col, mk in (("mv_long", "Baseline, compute-matched", BL, "s"), ("crest", "CrestRay-Net", OR, "D")): q = Q[(Q.method == r) & (Q.domain == d)]; p = q[np.isclose(q.cutoff_mm, 3)].iloc[0]; a.plot(100 * q.false_alarm, 100 * q.sensitivity, color=col, lw=2, ls="-" if r == "crest" else "--", label=f"{n}"); a.plot(100 * p.false_alarm, 100 * p.sensitivity, mk, color=col, ms=10, mec="white", mew=1.2); a.text(97, 12 if r == "crest" else 4, f"AUROC {g(r, d, 'AUROC')['mean']:.2f}", color=col, ha="right", fontsize=12)
+        for r, n, col, mk, ls, ty in (("mv_long", "Baseline, compute-matched", BL, "s", "--", 4), ("mv_vol", "Volume fusion", YE, "P", "-.", 12), ("crest", "CrestRay-Net", OR, "D", "-", 20)): q = Q[(Q.method == r) & (Q.domain == d)]; p = q[np.isclose(q.cutoff_mm, 3)].iloc[0]; a.plot(100 * q.false_alarm, 100 * q.sensitivity, color=col, lw=2, ls=ls, label=f"{n}"); a.plot(100 * p.false_alarm, 100 * p.sensitivity, mk, color=col, ms=10, mec="white", mew=1.2); a.text(97, ty, f"AUROC {g(r, d, 'AUROC')['mean']:.2f}", color=col, ha="right", fontsize=12)
         a.set_title(t, loc="left", fontsize=12.5, weight="bold"); a.set_xlabel("Shallow defects read as deep (%)"); a.grid(alpha=.25); a.set_xlim(0, 100); a.set_ylim(0, 101)
-    ax[0].set_ylabel("Deep defects read as deep (%)"); h, l = ax[0].get_legend_handles_labels(); f.legend(h, l, ncol=2, loc="lower center", frameon=False, bbox_to_anchor=(.5, -.06)); f.tight_layout(); save(f, 7)
+    ax[0].set_ylabel("Deep defects read as deep (%)"); h, l = ax[0].get_legend_handles_labels(); f.legend(h, l, ncol=3, loc="lower center", frameon=False, bbox_to_anchor=(.5, -.06)); f.tight_layout(); save(f, 7)
 if 8 in want:
     f, ax = plt.subplots(1, 4, figsize=(14.5, 4.1), sharey=True); nm = [("trace", "crest tracing"), ("aug", "training augmentation"), ("norm", "dual-contrast stem"), ("dist", "height distribution"), ("rel", "learned view weights")]
     for a, k, t, m in zip(ax, ("MAE_mm", "defect_MAE_mm", "MODA", "miss3"), ("Whole-map error (mm)", "Error inside defects (mm)", "MODA", "Deep defects missed (points)"), (1, 1, 1, 100)):
