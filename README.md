@@ -157,4 +157,4 @@ Free to use, share and adapt, including commercially, **provided you credit the 
 This repository holds the code, documents and result tables. Images, dense labels, weights and predictions are in the Zenodo record.
 
 ## Please cite
-Cite both the article and the dataset; see `CITATION.cff`. Dataset DOI: https://doi.org/10.5281/zenodo.25825347 (active once the record is published).
+Cite both the article and the dataset; see `CITATION.cff`. Dataset DOI: https://doi.org/10.5281/zenodo.25825347.
