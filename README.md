@@ -154,4 +154,4 @@ Free to use, share and adapt, including commercially, **provided you credit the 
 - Code: MIT (see `LICENSE`)
 
 ## Please cite
-Cite both the article and the dataset; see `CITATION.cff`. DOIs will be added on release.
+Cite both the article and the dataset; see `CITATION.cff`. Dataset DOI: https://doi.org/10.5281/zenodo.25825347 (active once the record is published).
