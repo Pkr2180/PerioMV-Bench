@@ -3,6 +3,16 @@
 
 > Fully synthetic. No patient data. Scores here do not establish clinical accuracy. Not for diagnosis.
 
+**Question.** How well can AI map bone defects in 3D from a few ordinary dental X-rays?
+
+**Answer.** This free benchmark gives simulated X-rays with exact answers, so any method can be tested fairly. Five angles beat one: the average 3D surface error fell from 0.461 mm to 0.259 mm. No model was best on every measure.
+
+![Three-dimensional bone surfaces: the exact answer beside reconstructions from one, three and five X-ray angles, with error maps and a section through the deepest defect](docs/fig/fig4.png)
+
+*Exact bone surface beside reconstructions from one, three and five X-ray angles. All images are simulated.*
+
+[Project page](https://pkr2180.github.io/projects/PerioMV-Bench/) · [How to cite](CITATION.cff) · [More projects](https://pkr2180.github.io/projects/)
+
 **Free for everyone.** Use it for research, teaching, theses, competitions or products. No application or approval is needed. The one condition is that you credit the source (see *Please cite*).
 
 ## Use it in your own research
