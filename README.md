@@ -8,13 +8,26 @@
 ## Use it in your own research
 | Your interest | What you can study | Start with |
 |---|---|---|
-| Dentistry, no programming | Browse cases, build teaching sets or reader studies, use a spreadsheet of defects | `examples/export_simple.py` (PNG images + CSV) |
+| Periodontology and dentistry, no programming | Browse cases, build teaching sets or reader studies, use a spreadsheet of defects | `docs/GUIDE_FOR_DENTAL_RESEARCHERS.md`, then `examples/export_simple.py` (PNG images + CSV) |
 | Image classification or regression | Is there a defect of 3 mm or more? How much bone is lost? | `examples/export_simple.py`, `cases.csv` |
 | Detection and 3D reconstruction | Find defects and rebuild the bone surface from few X-rays | `examples/your_own_model.py` |
 | Robust and trustworthy AI | Change of machine, dose or angle on the same patients; uncertainty | Track B, `results/uncertainty.csv` |
 | Learning from few or weak labels | 12 or 48 labelled cases, unlabelled images, six-site charts | Tracks C and D |
 | Pretraining for clinical images | Does simulated data reduce the real labels you need? (open question) | `weights/`, `periomv/pretrained.py` |
 | Imaging physics | New doses, blur, disease patterns, with exact answers | `examples/make_new_cases.py` |
+
+**What to download.** Unzip the files into the same place; they share one `PerioMV-Bench` folder.
+
+| File | Contents | Needed for |
+|---|---|---|
+| `PerioMV-Bench_code.zip` | Code, documents, result tables | Everything |
+| `PerioMV-Bench_data_1_train.zip` | Training and validation cases | Training, browsing |
+| `PerioMV-Bench_data_2_test.zip`, `_3_test`, `_4_test` | Test cases in seven conditions, severe set, `val__stress` | Scoring |
+| `PerioMV-Bench_weights.zip` | 63 trained models | Using the models without training |
+| `PerioMV-Bench_comparators.zip` | 6 further models (attention and volume fusion) with predictions | Same, for these two |
+| `PerioMV-Bench_predictions.zip` | Stored predictions of five models | Redrawing figures, 3D scores |
+
+Check a download with `sha256sum -c SHA256SUMS` and `sha256sum -c ivc/SHA256SUMS`.
 
 **First ten minutes**
 ```bash
@@ -44,6 +57,7 @@ Shifts: `low_dose`, `plate`, `vendor_lut`, `angulation`, `metal`, `compound`. Pa
 | `mv_long` | `mv` trained twice as long: the compute-matched control for CrestRay-Net |
 | `mv_mixstyle`, `mv_xview`, `mv_photo` | `mv` + MixStyle, cross-view style mixing, photometric augmentation |
 | `mv_n48`, `mv_n12`, `mv_sixsite` | `mv` with 48 or 12 labelled cases, or six-site charts only |
+| `mv_attn`, `mv_vol` | Attention fusion and volume fusion, 900 steps (`ivc/comparators.py`); results in `ivc/results/all_models.csv` |
 | `crest` | CrestRay-Net (`periomv/crest.py`); also outputs a per-cell uncertainty |
 | `crest_no_*` | CrestRay-Net with one part removed |
 | `crest_drop`, `crest_n48/n12`, `*_semi` | trained for missing views; few labels; few labels plus unlabelled images |
@@ -78,15 +92,20 @@ bash run_all.sh 2                                          # all 63 runs in the 
 python -m periomv.analyse                                  # all result tables
 python -m periomv.evaluate --pred my_preds.npz             # official scorer; format in the file header
 python -m periomv.generate --out data                      # regenerate from seeds
-modal run --detach modal_app.py                            # optional GPU run on Modal (never executed by the authors)
+python ivc/run_released.py --name mv_vol --seed 0          # run a released attention- or volume-fusion model
+modal run --detach modal_app.py                            # optional GPU run of the main study on Modal (this script was never executed by the authors)
 ```
 Headline results (mean of 3 seeds, mean of the six shifts unless stated):
 
-| Model | Map error (mm) | Error inside defects (mm) | MODA | Missed, 3 mm rule | Missed, severe set |
-|---|---|---|---|---|---|
-| `mv_long` | 0.349 | 1.336 | 0.584 | 43.9% | **30.9%** |
-| `mv_photo` | 0.367 | 1.242 | 0.630 | 34.3% | 62.1% |
-| `crest` | **0.299** | **1.075** | **0.661** | **25.9%** | 37.6% |
+| Model | Map error (mm) | Error inside defects (mm) | MODA | Missed, 3 mm rule | False alarm | Missed, severe set | False alarm, severe set |
+|---|---|---|---|---|---|---|---|
+| `mv_long` | 0.349 | 1.336 | 0.584 | 43.9% | **31.2%** | 30.9% | 39.3% |
+| `mv_photo` | 0.367 | 1.242 | 0.630 | 34.3% | 46.6% | 62.1% | 17.9% |
+| `mv_attn` | 0.377 | 1.193 | 0.606 | 32.2% | 44.9% | 32.4% | 26.2% |
+| `mv_vol` | 0.358 | 1.185 | 0.636 | 29.3% | 51.6% | **25.0%** | 35.3% |
+| `crest` | **0.299** | **1.075** | **0.661** | **25.9%** | 39.0% | 37.6% | **10.7%** |
+
+No model is best throughout. On the standard images `mv_vol` missed 16% of deep defects and `crest` 21%; `mv_vol` raised more false alarms. Always read the missed and false-alarm rates together. `mv_attn` and `mv_vol` were added after the test set had been scored and were not tuned on it.
 
 Open problems: severe disease, learning from few or no labels, and missing views. In our ablation only crest tracing clearly helped; a simpler network may do better.
 
@@ -113,12 +132,13 @@ Multi-angle simulated periapicals already exist (PhysioNet multimodal dental dat
 Released images are 320 x 224 (0.125 mm). `load(...)` returns 2 x 2 averages (160 x 112), the input of the reference models; `load(..., native=True)` returns full resolution. Say which you used.
 
 ## Trained weights
-`weights/` holds the final weights of every run in the paper (`<name>_s<seed>.pt`, seeds 0-2) and `thresholds.json`. No training is needed to reproduce the scores or to compare a new method:
+`weights/` holds the final weights of the 63 runs of the main study (`<name>_s<seed>.pt`, seeds 0-2) and `thresholds.json`. No training is needed to reproduce the scores or to compare a new method:
 ```bash
 python -m periomv.pretrained --name crest --seed 0 --out my_preds.npz
 python -m periomv.evaluate --pred my_preds.npz
 ```
 To use a model as a starting point: `from periomv.pretrained import load_model, run; net, thr = load_model("crest", 0)`. If you fine-tune released weights, say so and name the file.
+The six attention- and volume-fusion models are in `ivc/preds/` and are run with `ivc/run_released.py`.
 The weights were trained on simulated images only. They have not been tested on real radiographs and must not be used on patients.
 
 ## Metrics
