@@ -1,0 +1,16 @@
+check,measure,value,unit
+"Ellipsoid, five beams","mean absolute error of line integral, % of peak",0.16425852062898058,%
+"Ellipsoid, five beams","95th percentile error, % of peak",0.5863686306616067,%
+"Ellipsoid, five beams",largest error of total attenuation,0.009979170068374899,%
+"Bead, five beams",mean reprojection error,0.0032823001513146914,mm
+"Bead, five beams",maximum reprojection error,0.0049262027937875975,mm
+"Photon noise, standard dose",ratio of simulated to first-order variance,1.002950286367793,ratio
+"Photon noise, low dose",ratio of simulated to first-order variance,1.1765923103550275,ratio
+"3 mm rule, train",correlation with generator depth,0.841839849800579,r
+"3 mm rule, train",mean absolute difference,0.5852402981137269,mm
+"3 mm rule, val",correlation with generator depth,0.8657022025967983,r
+"3 mm rule, val",mean absolute difference,0.5316533006571107,mm
+"3 mm rule, test",correlation with generator depth,0.8411436961729724,r
+"3 mm rule, test",mean absolute difference,0.5778430214127944,mm
+"3 mm rule, test_severe",correlation with generator depth,0.8543601993923625,r
+"3 mm rule, test_severe",mean absolute difference,0.6045382379974048,mm

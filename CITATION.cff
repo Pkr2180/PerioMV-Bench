@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use PerioMV-Bench, please cite the dataset and the accompanying article."
+title: "PerioMV-Bench: a physics-simulated multi-angle intraoral radiograph benchmark for 3D periodontal bone-defect mapping"
+type: dataset
+version: 1.0.0
+authors:
+  - family-names: Yadalam
+    given-names: Pradeep Kumar
+    affiliation: "Department of Periodontics, Saveetha Dental College and Hospitals, SIMATS, Chennai, India"
+    email: Pradeepkumar.sdc@saveetha.com
+license: CC-BY-4.0
+# doi: add the Zenodo DOI here once the dataset is deposited

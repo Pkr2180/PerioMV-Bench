@@ -1,0 +1,4 @@
+train 480 defects 745
+val 80 defects 118
+test 120 defects 191
+test_severe 120 defects 289

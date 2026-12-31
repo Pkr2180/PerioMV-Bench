@@ -1,0 +1,811 @@
+{
+ "@context": {
+  "@vocab": "https://schema.org/",
+  "sc": "https://schema.org/",
+  "cr": "http://mlcommons.org/croissant/"
+ },
+ "@type": "sc:Dataset",
+ "name": "PerioMV-Bench",
+ "version": "1.0.0",
+ "description": "Fully synthetic benchmark: five simulated intraoral radiographs per three-tooth segment with exact bone-loss maps, intrabony defect labels and simulated six-site charts, under seven imaging conditions.",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "creator": {
+  "@type": "Person",
+  "name": "Pradeep Kumar Yadalam",
+  "email": "Pradeepkumar.sdc@saveetha.com"
+ },
+ "keywords": [
+  "periodontitis",
+  "alveolar bone loss",
+  "intrabony defect",
+  "synthetic data",
+  "multi-view",
+  "domain shift",
+  "benchmark"
+ ],
+ "distribution": [
+  {
+   "@type": "cr:FileObject",
+   "@id": "test__angulation_images.npz",
+   "name": "test__angulation_images.npz",
+   "contentUrl": "data/test__angulation_images.npz",
+   "encodingFormat": "application/x-npz",
+   "sha256": "cb33208d5bb5dff15684eb919781bb576f4096f5ee98ff13d0468bf50cce6cbb",
+   "contentSize": "38849883 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "test__compound_images.npz",
+   "name": "test__compound_images.npz",
+   "contentUrl": "data/test__compound_images.npz",
+   "encodingFormat": "application/x-npz",
+   "sha256": "9bb0884da5c4e91b28fd5ad09bb2617c35e8689165e3705ccf07a009fe1cf907",
+   "contentSize": "28495085 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "test__low_dose_images.npz",
+   "name": "test__low_dose_images.npz",
+   "contentUrl": "data/test__low_dose_images.npz",
+   "encodingFormat": "application/x-npz",
+   "sha256": "39c1b303fd9cb1aed4c87d9fd6f2d8e2d39f00d786840958ac314a74919ce782",
+   "contentSize": "25492018 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "test__metal_images.npz",
+   "name": "test__metal_images.npz",
+   "contentUrl": "data/test__metal_images.npz",
+   "encodingFormat": "application/x-npz",
+   "sha256": "2232085dd7bfbeb672fee52f15d5075a084571659893e695a0122ec5a397c5aa",
+   "contentSize": "34434744 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "test__plate_images.npz",
+   "name": "test__plate_images.npz",
+   "contentUrl": "data/test__plate_images.npz",
+   "encodingFormat": "application/x-npz",
+   "sha256": "1d4f0b830cb4381a2770fc3364668a6af87f6be4daee2876cebcfce313870aab",
+   "contentSize": "37243611 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "test__source_images.npz",
+   "name": "test__source_images.npz",
+   "contentUrl": "data/test__source_images.npz",
+   "encodingFormat": "application/x-npz",
+   "sha256": "4f1a62d578629be622c3f19edb57f8b0a750f83bc76f734378d0214e7a3422ad",
+   "contentSize": "38860121 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "test__vendor_lut_images.npz",
+   "name": "test__vendor_lut_images.npz",
+   "contentUrl": "data/test__vendor_lut_images.npz",
+   "encodingFormat": "application/x-npz",
+   "sha256": "786f48b2e7466c834db1a0738ef584650e60a58d8f22a069852ff9bce40e8a54",
+   "contentSize": "38647567 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "test_defects.csv",
+   "name": "test_defects.csv",
+   "contentUrl": "data/test_defects.csv",
+   "encodingFormat": "text/csv",
+   "sha256": "c4df9c3f35b08d57c31f9f79420c158d662f73175a767d87cfc95cbfd52d829f",
+   "contentSize": "8486 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "test_labels.npz",
+   "name": "test_labels.npz",
+   "contentUrl": "data/test_labels.npz",
+   "encodingFormat": "application/x-npz",
+   "sha256": "10e7bb82eb065c7c2046d26a98695cc6238f74a19213c6292305c772145aeffc",
+   "contentSize": "443446 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "test_severe_defects.csv",
+   "name": "test_severe_defects.csv",
+   "contentUrl": "data/test_severe_defects.csv",
+   "encodingFormat": "text/csv",
+   "sha256": "c7d71fc6336d869910feaeda843b35e7533394235a41f49682424fc72d63e82c",
+   "contentSize": "12808 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "test_severe_images.npz",
+   "name": "test_severe_images.npz",
+   "contentUrl": "data/test_severe_images.npz",
+   "encodingFormat": "application/x-npz",
+   "sha256": "5a2aa8c3a46e3e1bead6db634d926eeec9217a608eba4238f820c290e4e23bd8",
+   "contentSize": "38984235 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "test_severe_labels.npz",
+   "name": "test_severe_labels.npz",
+   "contentUrl": "data/test_severe_labels.npz",
+   "encodingFormat": "application/x-npz",
+   "sha256": "b5e1a274de2b4e148139e3fec3b1cdb315d0c219debe2d84be6a7ba0533f7a8e",
+   "contentSize": "426529 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "test_severe_sites.csv",
+   "name": "test_severe_sites.csv",
+   "contentUrl": "data/test_severe_sites.csv",
+   "encodingFormat": "text/csv",
+   "sha256": "441db4756c7dd58c90cc9b227700f38c02c55874c55bc31898a381eac0e151f0",
+   "contentSize": "81619 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "test_sites.csv",
+   "name": "test_sites.csv",
+   "contentUrl": "data/test_sites.csv",
+   "encodingFormat": "text/csv",
+   "sha256": "6a082d73e46cf5bc4010f23323ec14b3c2635c9876781b0f7310a63b40c98f13",
+   "contentSize": "80868 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "train_defects.csv",
+   "name": "train_defects.csv",
+   "contentUrl": "data/train_defects.csv",
+   "encodingFormat": "text/csv",
+   "sha256": "cea5b5f1a1b806b8bde5b78912b847b0f4227f7601fc4f1269c4d865d772c0e7",
+   "contentSize": "33488 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "train_images.npz",
+   "name": "train_images.npz",
+   "contentUrl": "data/train_images.npz",
+   "encodingFormat": "application/x-npz",
+   "sha256": "7bc99ef54015ec8947a99c74f33144f5bc09220c53beccc8582956e0aa1567bd",
+   "contentSize": "155338217 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "train_labels.npz",
+   "name": "train_labels.npz",
+   "contentUrl": "data/train_labels.npz",
+   "encodingFormat": "application/x-npz",
+   "sha256": "7bbd97b6c04e5bbecaa963e924b25e7095e5a78b86150c7df874f596b004a77c",
+   "contentSize": "1791013 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "train_sites.csv",
+   "name": "train_sites.csv",
+   "contentUrl": "data/train_sites.csv",
+   "encodingFormat": "text/csv",
+   "sha256": "8771172ea78b8bbf68fc6a0b0105f9926676dd910728a0355a006cb8974e558b",
+   "contentSize": "329034 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "val__stress_images.npz",
+   "name": "val__stress_images.npz",
+   "contentUrl": "data/val__stress_images.npz",
+   "encodingFormat": "application/x-npz",
+   "sha256": "8703e2e98ba659a13659f12f9b2234aa929e5d8290e2abcfc262cbc9801e18b6",
+   "contentSize": "25623585 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "val_defects.csv",
+   "name": "val_defects.csv",
+   "contentUrl": "data/val_defects.csv",
+   "encodingFormat": "text/csv",
+   "sha256": "15249f35adb20d09f25f1e32016ef26d12036f193f52d9c3641c520c5bb5a242",
+   "contentSize": "5281 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "val_images.npz",
+   "name": "val_images.npz",
+   "contentUrl": "data/val_images.npz",
+   "encodingFormat": "application/x-npz",
+   "sha256": "02f0f802009def7a8678cee2ba8f4e33e361e3e6156436fcde84ef61943cdbce",
+   "contentSize": "25889993 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "val_labels.npz",
+   "name": "val_labels.npz",
+   "contentUrl": "data/val_labels.npz",
+   "encodingFormat": "application/x-npz",
+   "sha256": "afed49dea162f5d558a0d652c2b69de2fd66d3f1b2f867c81c83e481f51b2ce9",
+   "contentSize": "294705 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "val_sites.csv",
+   "name": "val_sites.csv",
+   "contentUrl": "data/val_sites.csv",
+   "encodingFormat": "text/csv",
+   "sha256": "162b641f1cc2a9144da0b485473237cb243485ecad24799c088a93d852fb926a",
+   "contentSize": "53510 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_drop_s0.pt",
+   "name": "crest_drop_s0.pt",
+   "contentUrl": "weights/crest_drop_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "5964645771f8af38b848b5f5348c5fb3f0c210a96bb64d9c2293aac7240f4df9",
+   "contentSize": "2573292 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_drop_s1.pt",
+   "name": "crest_drop_s1.pt",
+   "contentUrl": "weights/crest_drop_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "2c5d8db8684159e9d408b0ebcb55d4a3848216d87d48d89ae809daee8aea7981",
+   "contentSize": "2573292 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_drop_s2.pt",
+   "name": "crest_drop_s2.pt",
+   "contentUrl": "weights/crest_drop_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "69231040e4214cd7dfb9987a3e81341cc897c4bb48a40cd3741fd42e35d4a72f",
+   "contentSize": "2573292 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_n12_s0.pt",
+   "name": "crest_n12_s0.pt",
+   "contentUrl": "weights/crest_n12_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "51c97e4bcc0a695cf1b30e71222e69dc44829eff6523a26db18a245f60d6bcba",
+   "contentSize": "2573231 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_n12_s1.pt",
+   "name": "crest_n12_s1.pt",
+   "contentUrl": "weights/crest_n12_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "64b4912acde8a640f01b6bf8f8d0808c1616a0e7e8f2551f9e1d62dcc4aa8210",
+   "contentSize": "2573231 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_n12_s2.pt",
+   "name": "crest_n12_s2.pt",
+   "contentUrl": "weights/crest_n12_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "6b151cee31259f8bcfae14ddee5892de3af1551340d5461ce51d10af37dbcbbb",
+   "contentSize": "2573231 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_n12_semi_s0.pt",
+   "name": "crest_n12_semi_s0.pt",
+   "contentUrl": "weights/crest_n12_semi_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "3c8d7c251e7806894bae230d4e2807ab268d055d835b1cac823bcca18c12b8fe",
+   "contentSize": "2573536 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_n12_semi_s1.pt",
+   "name": "crest_n12_semi_s1.pt",
+   "contentUrl": "weights/crest_n12_semi_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "d0362fe4ba7d2e0a2a209c01989ed9d376d082ba39a21b1ef86018208e56f481",
+   "contentSize": "2573536 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_n12_semi_s2.pt",
+   "name": "crest_n12_semi_s2.pt",
+   "contentUrl": "weights/crest_n12_semi_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "61e701bd62810d606be6016a6def8fe73db886c791b02954da4c0bdc180802f5",
+   "contentSize": "2573536 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_n48_s0.pt",
+   "name": "crest_n48_s0.pt",
+   "contentUrl": "weights/crest_n48_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "6a09bd0a941898b3d64af1988ac5b02260434704c37a2f0d7aa8c055e368c3c3",
+   "contentSize": "2573231 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_n48_s1.pt",
+   "name": "crest_n48_s1.pt",
+   "contentUrl": "weights/crest_n48_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "4893ea4094ccfdc549d4fae8bf47f37f7548139f395f2e4db1bf5d2a93e557ae",
+   "contentSize": "2573231 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_n48_s2.pt",
+   "name": "crest_n48_s2.pt",
+   "contentUrl": "weights/crest_n48_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "90de713f3007332641af7389bb543837d2f4c30f670b2fe87e8c4f1cedaee804",
+   "contentSize": "2573231 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_n48_semi_s0.pt",
+   "name": "crest_n48_semi_s0.pt",
+   "contentUrl": "weights/crest_n48_semi_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "ab8e2d8b91f1d0cf418a501d55bfa4d98e4b084b6f84e654521d8dd2a571df2b",
+   "contentSize": "2573536 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_n48_semi_s1.pt",
+   "name": "crest_n48_semi_s1.pt",
+   "contentUrl": "weights/crest_n48_semi_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "f684aab9a5d6c3437cd8a5d6b39072d01c5944e9b4c8762d4aff8d2916d27f1d",
+   "contentSize": "2573536 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_n48_semi_s2.pt",
+   "name": "crest_n48_semi_s2.pt",
+   "contentUrl": "weights/crest_n48_semi_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "0019c76d315d4385354fc3a45d4a892439626695d4d6ecc1284df2635a394104",
+   "contentSize": "2573536 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_no_aug_s0.pt",
+   "name": "crest_no_aug_s0.pt",
+   "contentUrl": "weights/crest_no_aug_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "ad59c0931518f72fb43f7eb4a8346d7ac570bdac6934144182c5f490b3d97ea4",
+   "contentSize": "2573414 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_no_aug_s1.pt",
+   "name": "crest_no_aug_s1.pt",
+   "contentUrl": "weights/crest_no_aug_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "5961758ab028e36032c468b809092fc70624625737a0979b1e26f054af0caede",
+   "contentSize": "2573414 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_no_aug_s2.pt",
+   "name": "crest_no_aug_s2.pt",
+   "contentUrl": "weights/crest_no_aug_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "d949cfa7770057d700e5f63097e6477f9cc08342d4833d89bc7040517c164001",
+   "contentSize": "2573414 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_no_dist_s0.pt",
+   "name": "crest_no_dist_s0.pt",
+   "contentUrl": "weights/crest_no_dist_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "4bf8caf9d31d0c505b6fa9b6557e9a2c2f3c47a11e73de66362a3c60e7cbf7e4",
+   "contentSize": "2563363 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_no_dist_s1.pt",
+   "name": "crest_no_dist_s1.pt",
+   "contentUrl": "weights/crest_no_dist_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "c9246364d0ad1055f4bbfe688347e4dd4726f03231a49de22d248d3cf29e4092",
+   "contentSize": "2563363 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_no_dist_s2.pt",
+   "name": "crest_no_dist_s2.pt",
+   "contentUrl": "weights/crest_no_dist_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "921ee6f5e7de0404b41da13ff9f12d48fbd98a1232e1d251f4e36649c6073f52",
+   "contentSize": "2563363 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_no_norm_s0.pt",
+   "name": "crest_no_norm_s0.pt",
+   "contentUrl": "weights/crest_no_norm_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "5aa4668fe0f4024a174fce4149b4756de96da5344824365b801a1dcc980433a3",
+   "contentSize": "2572899 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_no_norm_s1.pt",
+   "name": "crest_no_norm_s1.pt",
+   "contentUrl": "weights/crest_no_norm_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "d181d3fcfaf1ad16118c9dcdf87a91409d8374f88dc373b65e26d2583102fc12",
+   "contentSize": "2572899 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_no_norm_s2.pt",
+   "name": "crest_no_norm_s2.pt",
+   "contentUrl": "weights/crest_no_norm_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "53f1c86dfe76b54729160790188b06fa55b5e7002b557c321dfd475f80d6face",
+   "contentSize": "2572899 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_no_rel_s0.pt",
+   "name": "crest_no_rel_s0.pt",
+   "contentUrl": "weights/crest_no_rel_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "a65baf25d9ec80853b5649fd1449d624718d0b02a4d4d1af2d844f71da43e413",
+   "contentSize": "2573414 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_no_rel_s1.pt",
+   "name": "crest_no_rel_s1.pt",
+   "contentUrl": "weights/crest_no_rel_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "b683d6056d41132f193a150a533c96ea6afcab34e0383b23d29cb07805abe35e",
+   "contentSize": "2573414 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_no_rel_s2.pt",
+   "name": "crest_no_rel_s2.pt",
+   "contentUrl": "weights/crest_no_rel_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "131d020b06ef21147623b86a56272005c08efb952b2e9c9538f8c2cb7cbc6845",
+   "contentSize": "2573414 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_no_trace_s0.pt",
+   "name": "crest_no_trace_s0.pt",
+   "contentUrl": "weights/crest_no_trace_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "a22f0c1d2b3bb5325655984271cf769344cd3264bc453f9ea0431fe5cbce0036",
+   "contentSize": "1888275 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_no_trace_s1.pt",
+   "name": "crest_no_trace_s1.pt",
+   "contentUrl": "weights/crest_no_trace_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "9450d8239aff0924299eb55e0a7db5e9acd05fd2139fe2a0a882c9f57e64b93c",
+   "contentSize": "1888275 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_no_trace_s2.pt",
+   "name": "crest_no_trace_s2.pt",
+   "contentUrl": "weights/crest_no_trace_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "d00d5a9f5ff5ef44b727c725589c201908604c6281d99d1d8ff914da7908cdfb",
+   "contentSize": "1888275 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_s0.pt",
+   "name": "crest_s0.pt",
+   "contentUrl": "weights/crest_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "90c4a19688cf2b8729fd3485ff9dbae5ad5dd6906778104d6eb32408a3ccffab",
+   "contentSize": "2572987 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_s1.pt",
+   "name": "crest_s1.pt",
+   "contentUrl": "weights/crest_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "525489ef6766c0ff4f4db39f9cc8bc1116d2f7db5068fbebd9a026d58117ac2e",
+   "contentSize": "2572987 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "crest_s2.pt",
+   "name": "crest_s2.pt",
+   "contentUrl": "weights/crest_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "113d33d8887b365e4ad2544ca26834d1f874ae0d0d4087925a187ede52aa0e1e",
+   "contentSize": "2572987 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv3_s0.pt",
+   "name": "mv3_s0.pt",
+   "contentUrl": "weights/mv3_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "33cb531ce0d2fd80708e4d69b3dae22beac064c558c974843215df5c7b28e77b",
+   "contentSize": "1897489 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv3_s1.pt",
+   "name": "mv3_s1.pt",
+   "contentUrl": "weights/mv3_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "47f27591c9f58c93704c55f685219a2532355a7f0f4943d307a8be06aaf5ed02",
+   "contentSize": "1897489 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv3_s2.pt",
+   "name": "mv3_s2.pt",
+   "contentUrl": "weights/mv3_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "70a4e15d4668a4a646a7844fb18d92c9ac826c63050c3034aead0738d35ac65d",
+   "contentSize": "1897489 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_long_s0.pt",
+   "name": "mv_long_s0.pt",
+   "contentUrl": "weights/mv_long_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "55fe2e5bcbe23eedcc9a86836ebb1d2efaee6fd8ce70e172c31dcc96603c4393",
+   "contentSize": "2028853 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_long_s1.pt",
+   "name": "mv_long_s1.pt",
+   "contentUrl": "weights/mv_long_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "78f54ef0c3635b14d45af0ae2bd47867e2f5c2308638d62cc5683c20eebabfbf",
+   "contentSize": "2028853 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_long_s2.pt",
+   "name": "mv_long_s2.pt",
+   "contentUrl": "weights/mv_long_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "a782f83a2454d0c08fff1018454d7235948293fadaa05b1c82d3b01a4c0b0044",
+   "contentSize": "2028853 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_mixstyle_s0.pt",
+   "name": "mv_mixstyle_s0.pt",
+   "contentUrl": "weights/mv_mixstyle_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "01bd0909026b255398f053f49efd5e36c2fe3ff993ab55c557e5c21dc48cde2d",
+   "contentSize": "2029017 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_mixstyle_s1.pt",
+   "name": "mv_mixstyle_s1.pt",
+   "contentUrl": "weights/mv_mixstyle_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "801e03832c4e46ce4321f78e0869a105a1acb9a596113cd9aefd6d0d2399d63a",
+   "contentSize": "2029017 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_mixstyle_s2.pt",
+   "name": "mv_mixstyle_s2.pt",
+   "contentUrl": "weights/mv_mixstyle_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "a873a4825a3d2eff0936a86f33178360619a8d01ce2e7281d35021be6b288f7a",
+   "contentSize": "2029017 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_n12_s0.pt",
+   "name": "mv_n12_s0.pt",
+   "contentUrl": "weights/mv_n12_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "f1261f7c6113dda21a879c61e8a651c45e1b2f6fd02328ccc1931f8a45927605",
+   "contentSize": "2028812 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_n12_s1.pt",
+   "name": "mv_n12_s1.pt",
+   "contentUrl": "weights/mv_n12_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "f12715fc6e82f83fc3ecff549cb4568bfa71bfe03ce9b099a48d677482a23306",
+   "contentSize": "2028812 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_n12_s2.pt",
+   "name": "mv_n12_s2.pt",
+   "contentUrl": "weights/mv_n12_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "0fc7b001f5f7f670eec3fe77bc41d1b1e110b04456e1812354c610517990f712",
+   "contentSize": "2028812 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_n48_s0.pt",
+   "name": "mv_n48_s0.pt",
+   "contentUrl": "weights/mv_n48_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "2bcc7b6549c1dcb484a3a33e72978eec8cce86676b7e84d4003101c8a95c4483",
+   "contentSize": "2028812 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_n48_s1.pt",
+   "name": "mv_n48_s1.pt",
+   "contentUrl": "weights/mv_n48_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "7d88cfe2d303ce53e5126c879c25473ad719ad05dcc408067b2b02df077aa6af",
+   "contentSize": "2028812 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_n48_s2.pt",
+   "name": "mv_n48_s2.pt",
+   "contentUrl": "weights/mv_n48_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "fbd0506bed42ced43ec53f01fdd03b68bcc4c948e8daa8b0e4fc8be56e52965b",
+   "contentSize": "2028812 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_photo_s0.pt",
+   "name": "mv_photo_s0.pt",
+   "contentUrl": "weights/mv_photo_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "944f86c1afe90b290c4ad3eaabbe211b2b91fa46bb9fd664cd580c635259687a",
+   "contentSize": "2028894 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_photo_s1.pt",
+   "name": "mv_photo_s1.pt",
+   "contentUrl": "weights/mv_photo_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "6165995b3c3597b19e09afde0ebded8af94d642ba16ca56840b785e87a782c91",
+   "contentSize": "2028894 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_photo_s2.pt",
+   "name": "mv_photo_s2.pt",
+   "contentUrl": "weights/mv_photo_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "25512c8f533f9a62cfa9422fc0d3d415a75e1caf4b97690b76f8c4a4cc7a0ad7",
+   "contentSize": "2028894 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_s0.pt",
+   "name": "mv_s0.pt",
+   "contentUrl": "weights/mv_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "a624663f5bc70d05a2196d14175a256e7117370b8e15e0843654e6341add8efe",
+   "contentSize": "2026472 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_s1.pt",
+   "name": "mv_s1.pt",
+   "contentUrl": "weights/mv_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "082e0bfbc4280ce836fd307931fe4a5d8e4bd21cadef472c2d848d0a80c0da55",
+   "contentSize": "2026472 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_s2.pt",
+   "name": "mv_s2.pt",
+   "contentUrl": "weights/mv_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "7035b036623edde1f0ea23870605506df4f31fe4be7502be2479a40d41a2691c",
+   "contentSize": "2026472 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_sixsite_s0.pt",
+   "name": "mv_sixsite_s0.pt",
+   "contentUrl": "weights/mv_sixsite_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "b87885e9a6f37c28f2a93bc99cf34453317cb29d8f0fa660e86b1e4843797933",
+   "contentSize": "2028976 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_sixsite_s1.pt",
+   "name": "mv_sixsite_s1.pt",
+   "contentUrl": "weights/mv_sixsite_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "a08c0aa221779e48b998980338df6b5594664569ee5807e6f4bac305807990f1",
+   "contentSize": "2028976 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_sixsite_s2.pt",
+   "name": "mv_sixsite_s2.pt",
+   "contentUrl": "weights/mv_sixsite_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "9b657beb96b3dcdfa7a326d4e023a78b7d44273a6dfe23cf3eb915d864c06529",
+   "contentSize": "2028976 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_xview_s0.pt",
+   "name": "mv_xview_s0.pt",
+   "contentUrl": "weights/mv_xview_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "73e5767427bfd23032f7d7d948a4754fc23309ba0a12166814b2b4d8d8780986",
+   "contentSize": "2028894 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_xview_s1.pt",
+   "name": "mv_xview_s1.pt",
+   "contentUrl": "weights/mv_xview_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "79cdcaa327ac0c4f9e116c64d7a96e0663989946d7ed1713c8091eff318d2948",
+   "contentSize": "2028894 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mv_xview_s2.pt",
+   "name": "mv_xview_s2.pt",
+   "contentUrl": "weights/mv_xview_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "5e3d48107971593fb9f2509304188ba5f47b4cc75f8f1116e55e28c54f38b4c3",
+   "contentSize": "2028894 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "single_s0.pt",
+   "name": "single_s0.pt",
+   "contentUrl": "weights/single_s0.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "12f82b2ef60b2535013e5a7191cdafd5e85c9e91192f3ff3ce1be21e50919cd0",
+   "contentSize": "1770764 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "single_s1.pt",
+   "name": "single_s1.pt",
+   "contentUrl": "weights/single_s1.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "4240a3e0649f7a9cda507ef550af8a0728658c972b91b7e490a1d6ce9597811d",
+   "contentSize": "1770764 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "single_s2.pt",
+   "name": "single_s2.pt",
+   "contentUrl": "weights/single_s2.pt",
+   "encodingFormat": "application/octet-stream",
+   "sha256": "9e02098c07c36bc6f3bbfb1872a0d5081b5c78be0b480d59144a1a0cfdb88ce8",
+   "contentSize": "1770764 B"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "thresholds.json",
+   "name": "thresholds.json",
+   "contentUrl": "weights/thresholds.json",
+   "encodingFormat": "application/json",
+   "sha256": "d01968cf5ac00c677abd0a567b87ba24e3d39f685f023df9ebc5e69f622941ae",
+   "contentSize": "2079 B"
+  }
+ ]
+}

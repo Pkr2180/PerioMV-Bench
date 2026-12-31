@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+results/preds/
+results/logs/
+data/*.npz
+.pytest_cache/
+weights/
+ivc/preds/
+ivc/logs/
